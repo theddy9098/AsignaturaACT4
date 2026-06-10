@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../Services/auth_service.dart';
 import 'login_screen.dart';
+import 'asignaturas/asignaturas_list_screen.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -29,10 +30,28 @@ class HomeScreen extends StatelessWidget {
           ),
         ],
       ),
-      body: Center(
-        child: Text(
-          'Bienvenido: ${user?.email ?? "Usuario"}',
-          style: const TextStyle(fontSize: 20),
+      body: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Text(
+              'Bienvenido: ${user?.email ?? "Usuario"}',
+              style: const TextStyle(fontSize: 18),
+            ),
+            const SizedBox(height: 20),
+            ElevatedButton(
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (_) => AsignaturasListScreen(),
+                  ),
+                );
+              },
+              child: const Text('Ir al CRUD de asignaturas'),
+            ),
+          ],
         ),
       ),
     );
