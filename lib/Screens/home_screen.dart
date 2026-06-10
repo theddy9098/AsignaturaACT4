@@ -4,7 +4,9 @@ import '../Services/auth_service.dart';
 import '../Services/usuario_service.dart';
 import 'login_screen.dart';
 import 'asignaturas/asignaturas_list_screen.dart';
+import 'asignaturas/asignaturas_reporte_screen.dart';
 import 'usuarios/usuarios_list_screen.dart';
+import 'usuarios/usuarios_reporte_screen.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -27,7 +29,9 @@ class HomeScreen extends StatelessWidget {
 
     if (user == null) {
       return const Scaffold(
-        body: Center(child: Text('No hay usuario autenticado')),
+        body: Center(
+          child: Text('No hay usuario autenticado'),
+        ),
       );
     }
 
@@ -36,7 +40,18 @@ class HomeScreen extends StatelessWidget {
       builder: (context, snapshot) {
         if (snapshot.connectionState == ConnectionState.waiting) {
           return const Scaffold(
-            body: Center(child: CircularProgressIndicator()),
+            body: Center(
+              child: CircularProgressIndicator(),
+            ),
+          );
+        }
+
+        if (snapshot.hasError) {
+          return Scaffold(
+            appBar: AppBar(title: const Text('Inicio')),
+            body: Center(
+              child: Text('Error al cargar usuario: ${snapshot.error}'),
+            ),
           );
         }
 
@@ -72,6 +87,7 @@ class HomeScreen extends StatelessWidget {
                   Text(
                     'Rol: ${usuario?.rol ?? "usuario"}',
                     style: const TextStyle(fontSize: 16),
+                    textAlign: TextAlign.center,
                   ),
                   const SizedBox(height: 30),
                   SizedBox(
@@ -89,6 +105,22 @@ class HomeScreen extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(height: 12),
+                  SizedBox(
+                    width: double.infinity,
+                    child: ElevatedButton(
+                      onPressed: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) =>
+                                const AsignaturasReporteScreen(),
+                          ),
+                        );
+                      },
+                      child: const Text('Reporte de asignaturas'),
+                    ),
+                  ),
+                  const SizedBox(height: 12),
                   if (esAdmin)
                     SizedBox(
                       width: double.infinity,
@@ -102,6 +134,23 @@ class HomeScreen extends StatelessWidget {
                           );
                         },
                         child: const Text('Listado de usuarios'),
+                      ),
+                    ),
+                  if (esAdmin) const SizedBox(height: 12),
+                  if (esAdmin)
+                    SizedBox(
+                      width: double.infinity,
+                      child: ElevatedButton(
+                        onPressed: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (_) =>
+                                  const UsuariosReporteScreen(),
+                            ),
+                          );
+                        },
+                        child: const Text('Reporte de usuarios'),
                       ),
                     ),
                 ],
