@@ -58,9 +58,24 @@ class HomeScreen extends StatelessWidget {
         final usuario = snapshot.data;
         final esAdmin = usuario?.rol == 'admin';
 
+        final ButtonStyle blueButtonStyle = ElevatedButton.styleFrom(
+          backgroundColor: Colors.blue.shade700,
+          foregroundColor: Colors.white,
+          padding: const EdgeInsets.symmetric(vertical: 16),
+          elevation: 0,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(14),
+          ),
+        );
+
         return Scaffold(
+          backgroundColor: const Color(0xFFEAF3FF),
           appBar: AppBar(
             title: const Text('Inicio'),
+            centerTitle: true,
+            elevation: 0,
+            backgroundColor: Colors.transparent,
+            foregroundColor: Colors.black87,
             actions: [
               IconButton(
                 onPressed: () => logout(context),
@@ -69,92 +84,142 @@ class HomeScreen extends StatelessWidget {
               ),
             ],
           ),
-          body: Padding(
-            padding: const EdgeInsets.all(16),
-            child: Center(
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Text(
-                    'Bienvenido: ${user.email ?? "Usuario"}',
-                    style: const TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.bold,
+          body: SingleChildScrollView(
+            padding: const EdgeInsets.all(20),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Container(
+                  width: double.infinity,
+                  padding: const EdgeInsets.all(22),
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      colors: [
+                        Colors.blue.shade700,
+                        Colors.blue.shade500,
+                      ],
+                      begin: Alignment.topLeft,
+                      end: Alignment.bottomRight,
                     ),
-                    textAlign: TextAlign.center,
+                    borderRadius: BorderRadius.circular(22),
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.blue.withOpacity(0.18),
+                        blurRadius: 18,
+                        offset: const Offset(0, 8),
+                      ),
+                    ],
                   ),
-                  const SizedBox(height: 8),
-                  Text(
-                    'Rol: ${usuario?.rol ?? "usuario"}',
-                    style: const TextStyle(fontSize: 16),
-                    textAlign: TextAlign.center,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const Text(
+                        'Bienvenido',
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontSize: 28,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                      const SizedBox(height: 10),
+                      Text(
+                        user.email ?? 'Usuario',
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 16,
+                        ),
+                      ),
+                      const SizedBox(height: 6),
+                      Text(
+                        'Rol: ${usuario?.rol ?? "usuario"}',
+                        style: TextStyle(
+                          color: Colors.white.withOpacity(0.9),
+                          fontSize: 14,
+                        ),
+                      ),
+                    ],
                   ),
-                  const SizedBox(height: 30),
+                ),
+                const SizedBox(height: 28),
+                const Text(
+                  'Opciones',
+                  style: TextStyle(
+                    fontSize: 20,
+                    fontWeight: FontWeight.bold,
+                    color: Colors.black87,
+                  ),
+                ),
+                const SizedBox(height: 14),
+                SizedBox(
+                  width: double.infinity,
+                  child: ElevatedButton.icon(
+                    style: blueButtonStyle,
+                    onPressed: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) => AsignaturasListScreen(),
+                        ),
+                      );
+                    },
+                    icon: const Icon(Icons.menu_book_outlined),
+                    label: const Text('CRUD de asignaturas'),
+                  ),
+                ),
+                const SizedBox(height: 14),
+                SizedBox(
+                  width: double.infinity,
+                  child: ElevatedButton.icon(
+                    style: blueButtonStyle,
+                    onPressed: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) => const AsignaturasReporteScreen(),
+                        ),
+                      );
+                    },
+                    icon: const Icon(Icons.bar_chart_outlined),
+                    label: const Text('Reporte de asignaturas'),
+                  ),
+                ),
+                if (esAdmin) const SizedBox(height: 14),
+                if (esAdmin)
                   SizedBox(
                     width: double.infinity,
-                    child: ElevatedButton(
+                    child: ElevatedButton.icon(
+                      style: blueButtonStyle,
                       onPressed: () {
                         Navigator.push(
                           context,
                           MaterialPageRoute(
-                            builder: (_) => AsignaturasListScreen(),
+                            builder: (_) => UsuariosListScreen(),
                           ),
                         );
                       },
-                      child: const Text('CRUD de asignaturas'),
+                      icon: const Icon(Icons.people_outline),
+                      label: const Text('Listado de usuarios'),
                     ),
                   ),
-                  const SizedBox(height: 12),
+                if (esAdmin) const SizedBox(height: 14),
+                if (esAdmin)
                   SizedBox(
                     width: double.infinity,
-                    child: ElevatedButton(
+                    child: ElevatedButton.icon(
+                      style: blueButtonStyle,
                       onPressed: () {
                         Navigator.push(
                           context,
                           MaterialPageRoute(
-                            builder: (_) =>
-                                const AsignaturasReporteScreen(),
+                            builder: (_) => const UsuariosReporteScreen(),
                           ),
                         );
                       },
-                      child: const Text('Reporte de asignaturas'),
+                      icon: const Icon(Icons.analytics_outlined),
+                      label: const Text('Reporte de usuarios'),
                     ),
                   ),
-                  const SizedBox(height: 12),
-                  if (esAdmin)
-                    SizedBox(
-                      width: double.infinity,
-                      child: ElevatedButton(
-                        onPressed: () {
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (_) => UsuariosListScreen(),
-                            ),
-                          );
-                        },
-                        child: const Text('Listado de usuarios'),
-                      ),
-                    ),
-                  if (esAdmin) const SizedBox(height: 12),
-                  if (esAdmin)
-                    SizedBox(
-                      width: double.infinity,
-                      child: ElevatedButton(
-                        onPressed: () {
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (_) =>
-                                  const UsuariosReporteScreen(),
-                            ),
-                          );
-                        },
-                        child: const Text('Reporte de usuarios'),
-                      ),
-                    ),
-                ],
-              ),
+              ],
             ),
           ),
         );
