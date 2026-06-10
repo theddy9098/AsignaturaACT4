@@ -26,7 +26,6 @@ class _AsignaturaFormScreenState extends State<AsignaturaFormScreen> {
   late TextEditingController profesorController;
 
   bool loading = false;
-  bool guardado = false;
 
   @override
   void initState() {
@@ -52,10 +51,7 @@ class _AsignaturaFormScreenState extends State<AsignaturaFormScreen> {
     if (!_formKey.currentState!.validate()) return;
 
     try {
-      setState(() {
-        loading = true;
-        guardado = false;
-      });
+      setState(() => loading = true);
 
       final asignatura = AsignaturaModel(
         id: widget.asignatura?.id,
@@ -78,21 +74,19 @@ class _AsignaturaFormScreenState extends State<AsignaturaFormScreen> {
 
       if (!mounted) return;
 
-      setState(() {
-        loading = false;
-        guardado = true;
-      });
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Guardado correctamente')),
+      );
     } catch (e) {
       if (!mounted) return;
-
-      setState(() {
-        loading = false;
-        guardado = false;
-      });
 
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text('Error: $e')),
       );
+    } finally {
+      if (mounted) {
+        setState(() => loading = false);
+      }
     }
   }
 
@@ -111,25 +105,13 @@ class _AsignaturaFormScreenState extends State<AsignaturaFormScreen> {
   }
 
   InputDecoration input(String label) {
-    return InputDecoration(
-      labelText: label,
-      border: const OutlineInputBorder(),
-    );
+    return const InputDecoration(
+      border: OutlineInputBorder(),
+    ).copyWith(labelText: label);
   }
 
   @override
   Widget build(BuildContext context) {
-    String textoBoton = 'Guardar';
-    Color? colorBoton;
-
-    if (loading) {
-      textoBoton = 'Guardando...';
-      colorBoton = Colors.orange;
-    } else if (guardado) {
-      textoBoton = 'Guardado';
-      colorBoton = Colors.green;
-    }
-
     return Scaffold(
       appBar: AppBar(
         title: Text(
@@ -147,11 +129,6 @@ class _AsignaturaFormScreenState extends State<AsignaturaFormScreen> {
               TextFormField(
                 controller: nombreController,
                 decoration: input('Nombre'),
-                onChanged: (_) {
-                  if (guardado) {
-                    setState(() => guardado = false);
-                  }
-                },
                 validator: (value) =>
                     value == null || value.isEmpty ? 'Campo requerido' : null,
               ),
@@ -159,11 +136,6 @@ class _AsignaturaFormScreenState extends State<AsignaturaFormScreen> {
               TextFormField(
                 controller: nombreCompletoController,
                 decoration: input('Nombre completo'),
-                onChanged: (_) {
-                  if (guardado) {
-                    setState(() => guardado = false);
-                  }
-                },
                 validator: (value) =>
                     value == null || value.isEmpty ? 'Campo requerido' : null,
               ),
@@ -171,11 +143,6 @@ class _AsignaturaFormScreenState extends State<AsignaturaFormScreen> {
               TextFormField(
                 controller: descripcionController,
                 decoration: input('Descripción'),
-                onChanged: (_) {
-                  if (guardado) {
-                    setState(() => guardado = false);
-                  }
-                },
                 validator: (value) =>
                     value == null || value.isEmpty ? 'Campo requerido' : null,
               ),
@@ -183,11 +150,6 @@ class _AsignaturaFormScreenState extends State<AsignaturaFormScreen> {
               TextFormField(
                 controller: areaController,
                 decoration: input('Área de conocimiento'),
-                onChanged: (_) {
-                  if (guardado) {
-                    setState(() => guardado = false);
-                  }
-                },
                 validator: (value) =>
                     value == null || value.isEmpty ? 'Campo requerido' : null,
               ),
@@ -195,11 +157,6 @@ class _AsignaturaFormScreenState extends State<AsignaturaFormScreen> {
               TextFormField(
                 controller: carreraController,
                 decoration: input('Carrera'),
-                onChanged: (_) {
-                  if (guardado) {
-                    setState(() => guardado = false);
-                  }
-                },
                 validator: (value) =>
                     value == null || value.isEmpty ? 'Campo requerido' : null,
               ),
@@ -208,11 +165,6 @@ class _AsignaturaFormScreenState extends State<AsignaturaFormScreen> {
                 controller: creditosController,
                 keyboardType: TextInputType.number,
                 decoration: input('Número de créditos'),
-                onChanged: (_) {
-                  if (guardado) {
-                    setState(() => guardado = false);
-                  }
-                },
                 validator: (value) =>
                     value == null || value.isEmpty ? 'Campo requerido' : null,
               ),
@@ -220,11 +172,6 @@ class _AsignaturaFormScreenState extends State<AsignaturaFormScreen> {
               TextFormField(
                 controller: contenidoController,
                 decoration: input('Contenido temático'),
-                onChanged: (_) {
-                  if (guardado) {
-                    setState(() => guardado = false);
-                  }
-                },
                 validator: (value) =>
                     value == null || value.isEmpty ? 'Campo requerido' : null,
               ),
@@ -233,11 +180,6 @@ class _AsignaturaFormScreenState extends State<AsignaturaFormScreen> {
                 controller: semestreController,
                 keyboardType: TextInputType.number,
                 decoration: input('Semestre'),
-                onChanged: (_) {
-                  if (guardado) {
-                    setState(() => guardado = false);
-                  }
-                },
                 validator: (value) =>
                     value == null || value.isEmpty ? 'Campo requerido' : null,
               ),
@@ -245,11 +187,6 @@ class _AsignaturaFormScreenState extends State<AsignaturaFormScreen> {
               TextFormField(
                 controller: profesorController,
                 decoration: input('Profesor'),
-                onChanged: (_) {
-                  if (guardado) {
-                    setState(() => guardado = false);
-                  }
-                },
                 validator: (value) =>
                     value == null || value.isEmpty ? 'Campo requerido' : null,
               ),
@@ -258,14 +195,7 @@ class _AsignaturaFormScreenState extends State<AsignaturaFormScreen> {
                 width: double.infinity,
                 child: ElevatedButton(
                   onPressed: loading ? null : guardar,
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: colorBoton,
-                    padding: const EdgeInsets.symmetric(vertical: 16),
-                  ),
-                  child: Text(
-                    textoBoton,
-                    style: const TextStyle(fontSize: 16),
-                  ),
+                  child: Text(loading ? 'Guardando...' : 'Guardar'),
                 ),
               ),
             ],
