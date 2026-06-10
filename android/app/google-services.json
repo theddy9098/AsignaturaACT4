@@ -1,0 +1,49 @@
+{
+  "project_info": {
+    "project_number": "928840074782",
+    "firebase_url": "https://asignatura-e844f-default-rtdb.firebaseio.com",
+    "project_id": "asignatura-e844f",
+    "storage_bucket": "asignatura-e844f.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:928840074782:android:0a39c004b8533ae097d00f",
+        "android_client_info": {
+          "package_name": "Agina45_taras.l"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDwT2lsJajNVCJeis--WncwCV7NcIiW_pg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:928840074782:android:5510874a66139d4697d00f",
+        "android_client_info": {
+          "package_name": "com.example.flutter_application_1"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDwT2lsJajNVCJeis--WncwCV7NcIiW_pg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
